@@ -16,8 +16,10 @@ The typed clients are generated from the deployed contracts with `stellar contra
 ## Install
 
 ```bash
-npm install github:stoneale-games/stoneale-sdk
+npm install github:stoneale-games/stoneale-sdk   # builds on install via the `prepare` script
 ```
+
+Requires Node 20+.
 
 ## Read player progress (no wallet needed)
 

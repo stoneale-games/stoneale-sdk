@@ -20,6 +20,19 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Package smoke test (install the packed tarball in a fresh project)
+        run: |
+          npm pack
+          mkdir -p /tmp/consumer && cd /tmp/consumer
+          npm init -y >/dev/null
+          npm install "$GITHUB_WORKSPACE"/stoneale-sdk-*.tgz
+          node --input-type=module -e "
+            import { toStroops, NETWORKS, rewardsClient } from '@stoneale/sdk';
+            if (toStroops('1') !== 10000000n) throw new Error('toStroops broken');
+            if (!NETWORKS.testnet.rewardsContractId.startsWith('C')) throw new Error('config missing');
+            if (typeof rewardsClient !== 'function') throw new Error('exports missing');
+            console.log('package OK');
+          "
 
   testnet:
     name: read-only testnet checks

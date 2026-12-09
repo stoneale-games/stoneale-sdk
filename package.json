@@ -15,6 +15,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "prepare": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test test/unit.test.mjs",
     "test:testnet": "npm run build && node --test test/testnet.test.mjs",
